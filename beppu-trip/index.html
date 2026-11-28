@@ -321,6 +321,9 @@ h3{font-size:16px;font-weight:400;line-height:1.35;letter-spacing:-.02em;margin:
   .scroll-cue i{animation:none}
 }
 @media print{ .reveal{opacity:1;transform:none} #hud,#bar,#drawer,#veil{display:none} }
+#maplink{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:44;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;background:rgba(13,17,22,.86);border:1px solid rgba(255,255,255,.16);color:#e2e9ef;font-size:12px;font-weight:600;letter-spacing:.01em;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.38);transition:transform .15s}
+#maplink:active{transform:scale(.96)}
+@media print{#maplink{display:none}}
 </style>
 </head>
 <body>
@@ -1477,5 +1480,6 @@ h3{font-size:16px;font-weight:400;line-height:1.35;letter-spacing:-.02em;margin:
   }
 })();
 </script>
+<a id="maplink" href="map/" aria-label="벳푸 여행 지도 열기">🗺️ 지도</a>
 </body>
 </html>
