@@ -716,7 +716,7 @@ body.light #map{background:#eef1f3}
 .chip[data-f="d1"] i{background:var(--d1)}
 .chip[data-f="d2"] i{background:var(--d2)}
 .chip[data-f="alt"] i{background:var(--alt)}
-.chip[data-f="shop"] i{background:var(--shop)}
+.chip[data-f="shop"] i{background:var(--d2)}
 .chip.on{background:#eaf0f4;border-color:#eaf0f4;color:#10161b}
 .chip.on i{box-shadow:0 0 0 2px rgba(16,22,27,.18)}
 
@@ -742,7 +742,7 @@ body.light .side .rnd.small{color:#2f7a68}
 .pin.d1{background:var(--d1)}
 .pin.d2{background:var(--d2)}
 .pin.alt{background:var(--alt)}
-.pin.shop{background:var(--shop)}
+.pin.shop{background:var(--d2)}
 .pin.sara{background:var(--sara);color:#fff5ef;border-color:#ffb79a}
 .pin.hide{display:none}
 .pin.sara::after{content:"";position:absolute;inset:-6px;border-radius:50%;
@@ -752,7 +752,7 @@ body.light .side .rnd.small{color:#2f7a68}
 .cluster{display:flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:999px;
   font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:#0f151a;border:2px solid rgba(9,13,17,.55);
   box-shadow:0 3px 12px rgba(0,0,0,.55),0 0 0 5px rgba(255,255,255,.055);background:var(--mint);white-space:nowrap}
-.cluster.d1{background:var(--d1)} .cluster.d2{background:var(--d2)} .cluster.alt{background:var(--alt)} .cluster.shop{background:var(--shop)}
+.cluster.d1{background:var(--d1)} .cluster.d2{background:var(--d2)} .cluster.alt{background:var(--alt)} .cluster.shop{background:var(--d2)}
 .cluster.sara{background:var(--sara);color:#fff4ee}
 
 /* ---------- bottom sheet ---------- */
@@ -866,19 +866,19 @@ body.light .leaflet-control-attribution{background:rgba(255,255,255,.85)!importa
 
   var P = [
     /* ---- 숙소 · 교통 ---- */
-    {id:"onyado",c:"stay",g:"宿",n:"온야도 노노 벳푸",j:"御宿 野乃 別府",lat:33.279554,lng:131.5015911,
+    {id:"onyado",c:"stay",g:"숙",n:"온야도 노노 벳푸",j:"御宿 野乃 別府",lat:33.279554,lng:131.5015911,
      t:"숙소",b:["숙소","11/28 16:00 – 11/30 11:00"],
      lead:"벳푸역 동쪽 도보 1분 · 2박 숙소",
      m:[["체크인","11/28 16:00 · 11/30 11:00 체크아웃"],["조식","08:00 호텔 · 9시 넘으면 붐빔"],["주차","체크인 때 자리 확인"]]},
-    {id:"airport",c:"stay",g:"空",n:"오이타 공항",j:"大分空港",lat:33.4796632,lng:131.7362008,
+    {id:"airport",c:"stay",g:"공",n:"오이타 공항",j:"大分空港",lat:33.4796632,lng:131.7362008,
      t:"공항",b:["숙소·공항","11/28 13:00 · 11/30 14:00"],
      lead:"인천 11:05 → 오이타 13:00 · 귀국 14:00 출발",
      m:[["도착","11/28 13:00 · 렌트카 13:30"],["출발","11/30 14:00 → 인천 15:45"],["이동","벳푸까지 차 45분–1시간 (38.8 km)"]]},
-    {id:"toyota",c:"stay",g:"車",n:"토요타 렌트카 오이타공항점",j:"トヨタレンタカー 大分空港店",lat:33.4727957,lng:131.7322431,
+    {id:"toyota",c:"stay",g:"차",n:"토요타 렌트카 오이타공항점",j:"トヨタレンタカー 大分空港店",lat:33.4727957,lng:131.7322431,
      t:"렌트카",b:["숙소·공항","11/28 13:30 · 11/30 12:30"],
      lead:"공항 카운터 결제 · 카시트 2개 요청",
      m:[["픽업","11/28 13:30 · 여권·국제운전면허증"],["반납","11/30 12:30 · 주유 가득 채우고 영수증"],["영업","8:00–20:00"]]},
-    {id:"station",c:"stay",g:"駅",n:"벳푸역",j:"別府駅",lat:33.2797011,lng:131.5002568,
+    {id:"station",c:"stay",g:"역",n:"벳푸역",j:"別府駅",lat:33.2797011,lng:131.5002568,
      t:"기준점",b:["숙소·공항","도보권 기준점"],
      lead:"역 앞에 대안 식당·쇼핑·사라가 모여 있다",
      m:[["사라","도보 3분"],["분고차야","도보 1분 · 토키하 도보 6분"],["호텔","도보 1분"]]},
@@ -964,29 +964,29 @@ body.light .leaflet-control-attribution{background:rgba(255,255,255,.85)!importa
      m:[["예약","11/29(일) 18:00 · 6명"],["위치","벳푸역 도보 3분 · 호텔 도보 2분"],["도착","예약한 이름 말하면 안내"]]},
 
     /* ---- DAY 2 오후 · 공예 ---- */
-    {id:"bamboo",c:"shop",g:"竹",n:"벳푸 전통 대나무 공예관",j:"別府市竹細工伝統産業会館",lat:33.29805,lng:131.48494,
+    {id:"bamboo",c:"shop",g:"대",n:"벳푸 전통 대나무 공예관",j:"別府市竹細工伝統産業会館",lat:33.29805,lng:131.48494,
      t:"공예",b:["DAY 2","14:00–16:00"],
      lead:"대나무 공예 전시·소품 구매 · 입장 성인 390엔 · 무료 주차",
      m:[["영업","8:30–17:00 · 월 휴무 (뮤지엄숍 16:30 마감)"],["입장","성인 390엔"],["주차","무료"],["주의","전시 대부분 촬영 금지"]]},
-    {id:"select",c:"shop",g:"選",n:"SELECT BEPPU",j:"セレクトベップ",lat:33.277228,lng:131.502711,
+    {id:"select",c:"shop",g:"셀",n:"SELECT BEPPU",j:"セレクトベップ",lat:33.277228,lng:131.502711,
      t:"공예",b:["DAY 2","14:00–16:00"],
      lead:"지역 작가 공예품·디자인 소품 · 2층 무료 갤러리",
      m:[["영업","일·월 10:00–17:00 · 목–토 11:00–17:00"],["휴무","화·수"],["주차","없음 — 온야도 노노 도보 4–5분"],["갤러리","2층 무료"]]},
-    {id:"tsuge",c:"shop",g:"櫛",n:"벳푸 쓰게 공예",j:"別府つげ工芸",lat:33.272228,lng:131.506367,
+    {id:"tsuge",c:"shop",g:"빗",n:"벳푸 쓰게 공예",j:"別府つげ工芸",lat:33.272228,lng:131.506367,
      t:"공예",b:["DAY 2","14:00–16:00"],
      lead:"100년 전통 회양목 빗·브러시 공방 · 이름 각인",
      m:[["영업","8:30–17:00 · 오봉·연말연시 휴무"],["주차","8대"],["각인","빗·브러시에 이름 새김"],["위치","벳푸역 도보 20분 · 차 3분"]]},
 
     /* ---- DAY 2 오후 · 포켓몬 카드 ---- */
-    {id:"bookmarket",c:"shop",g:"本",n:"북마켓 벳푸점",j:"ブックマーケット 別府店",lat:33.305158,lng:131.500045,
+    {id:"bookmarket",c:"shop",g:"북",n:"북마켓 벳푸점",j:"ブックマーケット 別府店",lat:33.305158,lng:131.500045,
      t:"포켓몬 카드",b:["DAY 2","14:00–16:00"],
      lead:"중고 포켓몬 카드·싱글·희귀 카드 · 주차 가능",
      m:[["영업","10:00–22:00 · 연중무휴"],["주차","있음"],["취급","포켓몬·원피스 카드, 오리파, 게임·코믹"],["위치","벳푸대학역 도보 5분"]]},
-    {id:"hobbyzone",c:"shop",g:"玩",n:"하비존 벳푸점",j:"ホビーゾーン ゆめタウン別府店",lat:33.27624,lng:131.50777,ox:18,oy:-14,
+    {id:"hobbyzone",c:"shop",g:"하",n:"하비존 벳푸점",j:"ホビーゾーン ゆめタウン別府店",lat:33.27624,lng:131.50777,ox:18,oy:-14,
      t:"포켓몬 카드",b:["DAY 2","14:00–16:00"],
      lead:"유메타운 별푸 3층 · 새 카드팩·장난감 · 무료 주차",
      m:[["영업","10:00–21:00"],["주차","무료 대형"],["위치","유메타운 3F · 건물 핀 옆에 비켜 표시"],["취급","새 카드팩만 · 싱글·중고 없음"]]},
-    {id:"luminous",c:"shop",g:"札",n:"카드샵 루미나스",j:"カードショップ ルミナス",lat:33.31255,lng:131.49917,
+    {id:"luminous",c:"shop",g:"루",n:"카드샵 루미나스",j:"カードショップ ルミナス",lat:33.31255,lng:131.49917,
      t:"포켓몬 카드",b:["DAY 2","14:00–16:00"],
      lead:"포켓몬 카드 전문 · 싱글·새 팩 · 벳푸대학역 도보 5분",
      m:[["영업","일 11:00–24:00 · 평일 17:00–24:00"],["휴무","수·목"],["취급","포켓몬·원피스·유희왕 싱글, 새 팩"],["위치","벳푸대학역 도보 5분"]]},
