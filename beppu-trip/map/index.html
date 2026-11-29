@@ -672,8 +672,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <style>
 :root{
   --bg:#0d1115; --panel:#151b21; --panel2:#1b232b; --line:rgba(255,255,255,.09);
-  --ink:#eef2f5; --muted:#93a1ae; --mint:#8fc9b6; --d1:#9fb0c6; --d2:#e6b979;
-  --sara:#e2643c; --alt:#a99ac9; --shop:#e3a0b0;
+  --ink:#eef2f5; --muted:#93a1ae; --mint:#8fc9b6; --d2:#e6b979;
+  --onsen:#3b82f6; --food:#22c55e; --poke:#ef4444; --craft:#facc15;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
@@ -711,12 +711,12 @@ body.light #map{background:#eef1f3}
   transition:background .18s,color .18s,border-color .18s,transform .12s;white-space:nowrap}
 .chip:active{transform:scale(.96)}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--muted);display:block;flex:0 0 auto}
-.chip[data-f="all"] i{background:linear-gradient(135deg,var(--mint),var(--d2))}
+.chip[data-f="all"] i{background:linear-gradient(135deg,var(--onsen) 0%,var(--food) 38%,var(--craft) 72%,var(--poke) 100%)}
 .chip[data-f="stay"] i{background:var(--mint)}
-.chip[data-f="d1"] i{background:var(--d1)}
-.chip[data-f="d2"] i{background:var(--d2)}
-.chip[data-f="alt"] i{background:var(--alt)}
-.chip[data-f="shop"] i{background:var(--d2)}
+.chip[data-f="onsen"] i{background:var(--onsen)}
+.chip[data-f="food"] i{background:var(--food)}
+.chip[data-f="poke"] i{background:var(--poke)}
+.chip[data-f="craft"] i{background:var(--craft)}
 .chip.on{background:#eaf0f4;border-color:#eaf0f4;color:#10161b}
 .chip.on i{box-shadow:0 0 0 2px rgba(16,22,27,.18)}
 
@@ -738,22 +738,25 @@ body.light .side .rnd.small{color:#2f7a68}
 .pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
   font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#0f151a;
   border:2px solid rgba(9,13,17,.6);box-shadow:0 2px 8px rgba(0,0,0,.55);position:relative}
-.pin.stay{background:var(--mint);font-size:12px}
-.pin.d1{background:var(--d1)}
-.pin.d2{background:var(--d2)}
-.pin.alt{background:var(--alt)}
-.pin.shop{background:var(--d2)}
-.pin.sara{background:var(--sara);color:#fff5ef;border-color:#ffb79a}
+.pin.stay{background:var(--mint);color:#0f1f1a;font-size:12px}
+.pin.onsen{background:var(--onsen);color:#fff}
+.pin.food{background:var(--food);color:#08210f}
+.pin.poke{background:var(--poke);color:#fff}
+.pin.craft{background:var(--craft);color:#181b20}
+.pin.sara{background:var(--food);color:#08210f;border-color:rgba(196,255,214,.65)}
 .pin.hide{display:none}
 .pin.sara::after{content:"";position:absolute;inset:-6px;border-radius:50%;
-  border:2px solid rgba(226,100,60,.55);animation:pulse 2.4s ease-out infinite}
+  border:2px solid rgba(34,197,94,.6);animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.72);opacity:.9}70%{transform:scale(1.28);opacity:0}100%{opacity:0}}
 .pinwrap.hid{visibility:hidden}
 .cluster{display:flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:999px;
   font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:#0f151a;border:2px solid rgba(9,13,17,.55);
   box-shadow:0 3px 12px rgba(0,0,0,.55),0 0 0 5px rgba(255,255,255,.055);background:var(--mint);white-space:nowrap}
-.cluster.d1{background:var(--d1)} .cluster.d2{background:var(--d2)} .cluster.alt{background:var(--alt)} .cluster.shop{background:var(--d2)}
-.cluster.sara{background:var(--sara);color:#fff4ee}
+.cluster.onsen{background:var(--onsen);color:#fff}
+.cluster.food{background:var(--food);color:#08210f}
+.cluster.poke{background:var(--poke);color:#fff}
+.cluster.craft{background:var(--craft);color:#181b20}
+.cluster.stay{background:var(--mint);color:#0f1f1a}
 
 /* ---------- bottom sheet ---------- */
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:700;background:var(--panel);
@@ -773,12 +776,8 @@ body.light .side .rnd.small{color:#2f7a68}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 34px 8px 0}
 .bdg{font-size:10px;font-weight:800;letter-spacing:.03em;padding:4px 8px;border-radius:6px;
   background:rgba(255,255,255,.08);color:#cdd8e2;white-space:nowrap}
-.bdg.d1{background:rgba(159,176,198,.18);color:#c3d0e0}
 .bdg.d2{background:rgba(230,185,121,.18);color:#f0cf9d}
 .bdg.stay{background:rgba(143,201,182,.16);color:#a9dccb}
-.bdg.alt{background:rgba(169,154,201,.18);color:#c6b9e0}
-.bdg.shop{background:rgba(227,160,176,.18);color:#f2c4ce}
-.bdg.sara{background:rgba(226,100,60,.22);color:#ffb59c}
 .bdg.conf{background:#e2643c;color:#fff}
 .bdg.n{background:rgba(255,255,255,.055);color:#9fadb9;border:1px solid rgba(255,255,255,.10)}
 h2.pn{margin:0 0 2px;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
@@ -821,20 +820,19 @@ body.light .leaflet-control-attribution{background:rgba(255,255,255,.85)!importa
       <p class="eyebrow">BEPPU · 11.28 – 11.30</p>
       <h1 class="ttl">벳푸 여행 지도 <small>가족 6명</small></h1>
     </div>
-    <div class="count" id="count">31곳</div>
+    <div class="count" id="count">16곳</div>
   </div>
   <div class="chips" id="chips">
-    <button class="chip on" data-f="all"><i></i>전체</button>
-    <button class="chip" data-f="stay"><i></i>숙소·공항</button>
-    <button class="chip" data-f="d1"><i></i>DAY 1</button>
-    <button class="chip" data-f="d2"><i></i>DAY 2</button>
-    <button class="chip" data-f="shop"><i></i>공예·카드</button>
-    <button class="chip" data-f="alt"><i></i>대안 식당</button>
+    <button class="chip on" data-f="all"><i></i>전체 (16)</button>
+    <button class="chip" data-f="onsen"><i></i>온천 (3)</button>
+    <button class="chip" data-f="food"><i></i>식당 (5)</button>
+    <button class="chip" data-f="poke"><i></i>포켓몬 (3)</button>
+    <button class="chip" data-f="craft"><i></i>공예 (3)</button>
+    <button class="chip" data-f="stay"><i></i>숙소·전망 (2)</button>
   </div>
 </div>
 
 <div class="side top">
-  <button class="rnd small" id="btn-air" title="오이타 공항" aria-label="오이타 공항으로">✈</button>
   <button class="rnd" id="btn-fit" title="전체 보기" aria-label="전체 보기">⤢</button>
   <button class="rnd small" id="btn-theme" title="밝게" aria-label="밝게 어둡게">☀</button>
 </div>
@@ -865,141 +863,79 @@ body.light .leaflet-control-attribution{background:rgba(255,255,255,.85)!importa
   var CORE = [[33.2749,131.4648],[33.3289,131.5116]];
 
   var P = [
-    /* ---- 숙소 · 교통 ---- */
-    {id:"onyado",c:"stay",g:"숙",n:"온야도 노노 벳푸",j:"御宿 野乃 別府",lat:33.279554,lng:131.5015911,
-     t:"숙소",b:["숙소","11/28 16:00 – 11/30 11:00"],
-     lead:"벳푸역 동쪽 도보 1분 · 2박 숙소",
-     m:[["체크인","11/28 16:00 · 11/30 11:00 체크아웃"],["조식","08:00 호텔 · 9시 넘으면 붐빔"],["주차","체크인 때 자리 확인"]]},
-    {id:"airport",c:"stay",g:"공",n:"오이타 공항",j:"大分空港",lat:33.4796632,lng:131.7362008,
-     t:"공항",b:["숙소·공항","11/28 13:00 · 11/30 14:00"],
-     lead:"인천 11:05 → 오이타 13:00 · 귀국 14:00 출발",
-     m:[["도착","11/28 13:00 · 렌트카 13:30"],["출발","11/30 14:00 → 인천 15:45"],["이동","벳푸까지 차 45분–1시간 (38.8 km)"]]},
-    {id:"toyota",c:"stay",g:"차",n:"토요타 렌트카 오이타공항점",j:"トヨタレンタカー 大分空港店",lat:33.4727957,lng:131.7322431,
-     t:"렌트카",b:["숙소·공항","11/28 13:30 · 11/30 12:30"],
-     lead:"공항 카운터 결제 · 카시트 2개 요청",
-     m:[["픽업","11/28 13:30 · 여권·국제운전면허증"],["반납","11/30 12:30 · 주유 가득 채우고 영수증"],["영업","8:00–20:00"]]},
-    {id:"station",c:"stay",g:"역",n:"벳푸역",j:"別府駅",lat:33.2797011,lng:131.5002568,
-     t:"기준점",b:["숙소·공항","도보권 기준점"],
-     lead:"역 앞에 대안 식당·쇼핑·사라가 모여 있다",
-     m:[["사라","도보 3분"],["분고차야","도보 1분 · 토키하 도보 6분"],["호텔","도보 1분"]]},
-
-    /* ---- DAY 1 · 11/28 저녁 ---- */
-    {id:"naruse",c:"d1",g:"1",n:"우나기노 나루세 벳푸점",j:"鰻の成瀬 別府店",lat:33.2773025,lng:131.5039548,
-     t:"장어",b:["DAY 1","저녁 후보"],
-     lead:"호텔 도보 6분 · 카운터 21석 · 우나주 전용 · 현금만",
-     m:[["영업","토 17:00–20:00 (LO 19:30) · 화 휴무"],["아기","아기의자 없음 · 6명이면 전화 먼저"],["메뉴","우나주 梅 1,900 · 竹 2,500 · 松 2,900엔"]]},
-    {id:"marushin",c:"d1",g:"2",n:"오이타 우나기 마루신",j:"大分うなぎ まるしん 別府店",lat:33.3031701,lng:131.4757829,
-     t:"장어",b:["DAY 1","저녁 후보"],
-     lead:"차 10분 · 히츠마부시 · 테이블석 · 공유 주차",
-     m:[["영업","17:00–21:00 (LO 20:30) · 목 휴무"],["아기","테이블석이라 6명이 앉기 편함"],["주의","저녁 테이크아웃만 하는 날 있음 — 전화 확인"]]},
-    {id:"unatoto",c:"d1",g:"3",n:"나다이 우나토토 벳푸점",j:"名代 宇奈とと 別府店",lat:33.2830719,lng:131.504775,
-     t:"장어",b:["DAY 1","저녁 후보"],
-     lead:"도보 10분 · 히츠마부시 되는 우나동 체인",
-     m:[["영업","매일 17:00–21:00"],["아기","아기의자 없음 — 유모차로"],["좌석","테이블 12석 · 카운터 11석"]]},
-    {id:"jinde",c:"d1",g:"4",n:"진데",j:"じんで",lat:33.278903,lng:131.502317,
-     t:"우동",b:["DAY 1","저녁 후보"],
-     lead:"호텔 도보 2분 · 토 18:00–24:00 · 카운터 중심 우동",
-     m:[["영업","토 18:00–24:00 · 월 휴무"],["좌석","카운터 중심 — 6명·유아는 자리 확인"],["메뉴","텐푸라 우동 · 아사리 우동 · 텐동"]]},
-    {id:"oedo",c:"d1",g:"5",n:"오에도",j:"大江戸",lat:33.2782847,lng:131.5025104,
-     t:"소바",b:["DAY 1","저녁 불가"],
-     lead:"호텔 도보 2분 · 소바·가츠동 정식 · 토 점심만",
-     m:[["영업","토 11:30–15:30 · 일·목 휴무"],["주의","첫날 저녁엔 문 닫음 — 점심용"],["가격","¥1,000 전후"]]},
-
-    /* ---- DAY 2 · 11/29 ---- */
-    {id:"umijigoku",c:"d2",g:"1",n:"우미지고쿠",j:"海地獄",lat:33.3168115,lng:131.4687384,
-     t:"지옥",b:["DAY 2","10:00 지옥 순례"],
+    /* ---- 오늘(11/29) · 온천 ---- */
+    {id:"umijigoku",c:"onsen",g:"1",n:"우미지고쿠",j:"海地獄",lat:33.3168115,lng:131.4687384,
+     t:"온천",b:["DAY 2","10:00 지옥 순례"],
      lead:"코발트 연못 · 7곳 공통관람권 성인 2,400엔",
      m:[["영업","8:00–17:00 · 연중무휴"],["주차","무료 230대"],["아기","계단 많아 유모차는 입구에 두고 번갈아"]]},
-    {id:"kamado",c:"d2",g:"2",n:"가마도 지옥",j:"かまど地獄",lat:33.3163896,lng:131.4723907,
-     t:"지옥",b:["DAY 2","11:40"],
+    {id:"kamado",c:"onsen",g:"2",n:"가마도 지옥",j:"かまど地獄",lat:33.3163896,lng:131.4723907,
+     t:"온천",b:["DAY 2","11:40"],
      lead:"온천 피단과 족욕 3종 · 海地獄에서 차 3분",
      m:[["영업","8:00–17:00"],["주차","35대"],["족욕","수건 챙길 것"]]},
-    {id:"chinoike",c:"d2",g:"3",n:"지노이케 지옥",j:"血の池地獄",lat:33.3271734,lng:131.4781731,
-     t:"지옥",b:["DAY 2","12:10"],
+    {id:"chinoike",c:"onsen",g:"3",n:"지노이케 지옥",j:"血の池地獄",lat:33.3271734,lng:131.4781731,
+     t:"온천",b:["DAY 2","12:10"],
      lead:"붉은 열탕 · 海地獄에서 차 7분",
      m:[["영업","8:00–17:00"],["동선","보고 바로 냉면집으로 이동"],["주차","있음"]]},
-    {id:"jodekiya",c:"d2",g:"4",n:"조데키야",j:"蒸de喜屋",lat:33.313411,lng:131.4783721,
-     t:"지옥찜",b:["DAY 2","지옥찜 1순위"],
-     lead:"지옥찜 추천 1순위 · 직원이 쪄 줌",
-     m:[["영업","8:00–21:00"],["아기","기저귀대·아기의자 있음"],["위치","海地獄에서 차 4분"]]},
-    {id:"jigokumushi",c:"d2",g:"5",n:"지고쿠무시 공방 간나와",j:"地獄蒸し工房 鉄輪",lat:33.3154852,lng:131.4762201,
-     t:"지옥찜",b:["DAY 2","지옥찜 후보"],
+
+    /* ---- 오늘(11/29) · 식당 ---- */
+    {id:"jigokumushi",c:"food",g:"찜",n:"지고쿠무시 공방 간나와",j:"地獄蒸し工房 鉄輪",lat:33.3154852,lng:131.4762201,
+     t:"식당",b:["DAY 2","지옥찜 후보"],
      lead:"기저귀대·아기의자 완비 · 10:00 오픈",
      m:[["영업","10:00–18:00"],["아기","기저귀대·아기의자 있음"],["주의","10:00 오픈에 맞춰 가면 대기 짧음"]]},
-    {id:"enma",c:"d2",g:"6",n:"지열관광 라보 엔마",j:"地熱観光ラボ 縁間",lat:33.3147301,lng:131.4773158,
-     t:"족욕",b:["DAY 2","지옥찜 후보"],
-     lead:"족욕 미이용 시 '足湯なし' 요청",
-     m:[["영업","10:00–17:00 · 수 휴무"],["주의","족욕물이 계속 흐르는 방식 — 안 쓸 땐 足湯なし"],["위치","지고쿠무시 공방 도보 1분"]]},
-    {id:"kogetsu",c:"d2",g:"7",n:"코게츠",j:"胡月",lat:33.302379,lng:131.499291,
-     t:"냉면",b:["DAY 2","13:00 점심"],
+    {id:"kogetsu",c:"food",g:"코",n:"코게츠",j:"胡月",lat:33.302379,lng:131.499291,
+     t:"식당",b:["DAY 2","13:00 점심"],
      lead:"벳푸 냉면 원조 · 46석 전석 금연 · 현금만",
      m:[["영업","일 11:00–17:25 · 화 휴무"],["주차","무료 15대"],["주의","웨이팅 길어 13:00 전 도착"]]},
-    {id:"ikkyu",c:"d2",g:"8",n:"잇큐노나미다",j:"一休の泪",lat:33.3056952,lng:131.4906931,
-     t:"냉면",b:["DAY 2","13:00 점심"],
+    {id:"ikkyu",c:"food",g:"잇",n:"잇큐노나미다",j:"一休の泪",lat:33.3056952,lng:131.4906931,
+     t:"식당",b:["DAY 2","13:00 점심"],
      lead:"지옥에서 차 6분 · 깔끔한 냉면 전문점",
      m:[["영업","일 11:00–17:00 · 목 휴무"],["아기","매장 깔끔해 유아 동반 편함"],["주차","있음"]]},
-    {id:"rokusei",c:"d2",g:"9",n:"로쿠세이 토키하 벳푸점",j:"六盛 トキハ別府店",lat:33.2801506,lng:131.5050291,
-     t:"냉면",b:["DAY 2","13:00 점심"],
+    {id:"rokusei",c:"food",g:"로",n:"로쿠세이 토키하 벳푸점",j:"六盛 トキハ別府店",lat:33.2801506,lng:131.5050291,
+     t:"식당",b:["DAY 2","13:00 점심"],
      lead:"손뽑은 면 · 토키하 지하 · 역 도보 6분",
      m:[["영업","매일 11:00–17:30"],["주차","토키하 주차장"],["주의","본점 松原店은 11:30–13:45라 이날은 여기로"]]},
-    {id:"youme",c:"d2",g:"10",n:"유메타운 벳푸",j:"ゆめタウン別府",lat:33.2762149,lng:131.5075326,
-     t:"쇼핑",b:["DAY 2","14:00–16:00"],
-     lead:"실내 쇼핑몰 · 무료 주차 · 아기용품·식품 한 번에",
-     m:[["영업","9:30–21:00"],["주차","무료"],["사라까지","차 4분"]]},
-    {id:"tower",c:"d2",g:"11",n:"벳푸 타워",j:"別府タワー",lat:33.2817713,lng:131.5059174,
-     t:"전망",b:["DAY 2","14:00–16:00"],
-     lead:"55m 전망대 · 실내라 유아와 짧게 오르내리기",
-     m:[["영업","9:30–21:30 (최종입관 21:00)"],["요금","성인 800 · 4세–초등 400 · 3세 이하 무료"],["주차","1시간 무료"]]},
-    {id:"park",c:"d2",g:"12",n:"벳푸 공원",j:"別府公園",lat:33.2815571,lng:131.4910055,
-     t:"산책",b:["DAY 2","14:00–16:00"],
-     lead:"시청 옆 잔디·놀이터 · 24시간 무료",
-     m:[["이용","24시간 · 무료"],["사라까지","차 10분"],["주차","공원 주차장"]]},
-    {id:"yukemuri",c:"d2",g:"13",n:"유케무리 전망대",j:"湯けむり展望台",lat:33.3156683,lng:131.4853258,
-     t:"전망",b:["DAY 2","17:00 일몰"],
-     lead:"일몰 17:07 · 주차 8대뿐이라 17:00 전 도착",
-     m:[["라이트업","토·일·공휴일 19:00–21:00"],["주차","무료 8대 · 11–3월 21:00 폐쇄"],["사라까지","차 16분 · 17:40 출발"]]},
-    {id:"sara",c:"d2",g:"★",n:"스미비야끼 사라",j:"七輪炭火焼 沙羅",lat:33.2809269,lng:131.5020475,
+    {id:"sara",c:"food",g:"★",n:"스미비야끼 사라",j:"七輪炭火焼 沙羅",lat:33.2809269,lng:131.5020475,
      t:"저녁",b:["DAY 2","예약 확정","11/29 18:00"],sara:true,
      lead:"예약 확정 · 4인 테이블 2개 + 아기의자 1개",
      m:[["예약","11/29(일) 18:00 · 6명"],["위치","벳푸역 도보 3분 · 호텔 도보 2분"],["도착","예약한 이름 말하면 안내"]]},
 
-    /* ---- DAY 2 오후 · 공예 ---- */
-    {id:"bamboo",c:"shop",g:"대",n:"벳푸 전통 대나무 공예관",j:"別府市竹細工伝統産業会館",lat:33.29805,lng:131.48494,
+    /* ---- 오늘(11/29) · 포켓몬 카드 ---- */
+    {id:"bookmarket",c:"poke",g:"북",n:"북마켓 벳푸점",j:"ブックマーケット 別府店",lat:33.305158,lng:131.500045,
+     t:"포켓몬",b:["DAY 2","14:00–16:00"],
+     lead:"중고 포켓몬 카드·싱글·희귀 카드 · 주차 가능",
+     m:[["영업","10:00–22:00 · 연중무휴"],["주차","있음"],["취급","포켓몬·원피스 카드, 오리파, 게임·코믹"],["위치","벳푸대학역 도보 5분"]]},
+    {id:"hobbyzone",c:"poke",g:"하",n:"하비존 벳푸점",j:"ホビーゾーン ゆめタウン別府店",lat:33.27624,lng:131.50777,
+     t:"포켓몬",b:["DAY 2","14:00–16:00"],
+     lead:"유메타운 별푸 3층 · 새 카드팩·장난감 · 무료 주차",
+     m:[["영업","10:00–21:00"],["주차","무료 대형"],["위치","유메타운 3F"],["취급","새 카드팩만 · 싱글·중고 없음"]]},
+    {id:"luminous",c:"poke",g:"루",n:"카드샵 루미나스",j:"カードショップ ルミナス",lat:33.31255,lng:131.49917,
+     t:"포켓몬",b:["DAY 2","14:00–16:00"],
+     lead:"포켓몬 카드 전문 · 싱글·새 팩 · 벳푸대학역 도보 5분",
+     m:[["영업","일 11:00–24:00 · 평일 17:00–24:00"],["휴무","수·목"],["취급","포켓몬·원피스·유희왕 싱글, 새 팩"],["위치","벳푸대학역 도보 5분"]]},
+
+    /* ---- 오늘(11/29) · 대나무 공예 ---- */
+    {id:"bamboo",c:"craft",g:"대",n:"벳푸 전통 대나무 공예관",j:"別府市竹細工伝統産業会館",lat:33.29805,lng:131.48494,
      t:"공예",b:["DAY 2","14:00–16:00"],
      lead:"대나무 공예 전시·소품 구매 · 입장 성인 390엔 · 무료 주차",
      m:[["영업","8:30–17:00 · 월 휴무 (뮤지엄숍 16:30 마감)"],["입장","성인 390엔"],["주차","무료"],["주의","전시 대부분 촬영 금지"]]},
-    {id:"select",c:"shop",g:"셀",n:"SELECT BEPPU",j:"セレクトベップ",lat:33.277228,lng:131.502711,
+    {id:"select",c:"craft",g:"셀",n:"SELECT BEPPU",j:"セレクトベップ",lat:33.277228,lng:131.502711,
      t:"공예",b:["DAY 2","14:00–16:00"],
      lead:"지역 작가 공예품·디자인 소품 · 2층 무료 갤러리",
      m:[["영업","일·월 10:00–17:00 · 목–토 11:00–17:00"],["휴무","화·수"],["주차","없음 — 온야도 노노 도보 4–5분"],["갤러리","2층 무료"]]},
-    {id:"tsuge",c:"shop",g:"빗",n:"벳푸 쓰게 공예",j:"別府つげ工芸",lat:33.272228,lng:131.506367,
+    {id:"tsuge",c:"craft",g:"빗",n:"벳푸 쓰게 공예",j:"別府つげ工芸",lat:33.272228,lng:131.506367,
      t:"공예",b:["DAY 2","14:00–16:00"],
      lead:"100년 전통 회양목 빗·브러시 공방 · 이름 각인",
      m:[["영업","8:30–17:00 · 오봉·연말연시 휴무"],["주차","8대"],["각인","빗·브러시에 이름 새김"],["위치","벳푸역 도보 20분 · 차 3분"]]},
 
-    /* ---- DAY 2 오후 · 포켓몬 카드 ---- */
-    {id:"bookmarket",c:"shop",g:"북",n:"북마켓 벳푸점",j:"ブックマーケット 別府店",lat:33.305158,lng:131.500045,
-     t:"포켓몬 카드",b:["DAY 2","14:00–16:00"],
-     lead:"중고 포켓몬 카드·싱글·희귀 카드 · 주차 가능",
-     m:[["영업","10:00–22:00 · 연중무휴"],["주차","있음"],["취급","포켓몬·원피스 카드, 오리파, 게임·코믹"],["위치","벳푸대학역 도보 5분"]]},
-    {id:"hobbyzone",c:"shop",g:"하",n:"하비존 벳푸점",j:"ホビーゾーン ゆめタウン別府店",lat:33.27624,lng:131.50777,ox:18,oy:-14,
-     t:"포켓몬 카드",b:["DAY 2","14:00–16:00"],
-     lead:"유메타운 별푸 3층 · 새 카드팩·장난감 · 무료 주차",
-     m:[["영업","10:00–21:00"],["주차","무료 대형"],["위치","유메타운 3F · 건물 핀 옆에 비켜 표시"],["취급","새 카드팩만 · 싱글·중고 없음"]]},
-    {id:"luminous",c:"shop",g:"루",n:"카드샵 루미나스",j:"カードショップ ルミナス",lat:33.31255,lng:131.49917,
-     t:"포켓몬 카드",b:["DAY 2","14:00–16:00"],
-     lead:"포켓몬 카드 전문 · 싱글·새 팩 · 벳푸대학역 도보 5분",
-     m:[["영업","일 11:00–24:00 · 평일 17:00–24:00"],["휴무","수·목"],["취급","포켓몬·원피스·유희왕 싱글, 새 팩"],["위치","벳푸대학역 도보 5분"]]},
-
-    /* ---- 대안 식당 ---- */
-    {id:"toyotsune",c:"alt",g:"A",n:"토요츠네 본점",j:"とよ常 本店",lat:33.279755,lng:131.5070402,
-     t:"대안",b:["대안 식당","아기 동반"],
-     lead:"특상 텐동 · 다다미 93석 · 유모차 OK",
-     m:[["영업","11:00–20:00 · 화·수 휴무"],["아기","넓은 다다미 홀 · 유모차 가능"],["위치","호텔 도보 7분"]]},
-    {id:"bungochaya",c:"alt",g:"B",n:"분고차야 벳푸역점",j:"豊後茶屋",lat:33.2799936,lng:131.5006312,
-     t:"대안",b:["대안 식당","역 1분"],
-     lead:"역 도보 1분 · 전석 금연 · 다다미",
-     m:[["영업","10:00–20:00"],["아기","다다미 · 유모차 OK"],["메뉴","토리텐 · 어린이 정식"]]}
+    /* ---- 오늘(11/29) · 숙소 · 전망 ---- */
+    {id:"onyado",c:"stay",g:"숙",n:"온야도 노노 벳푸",j:"御宿 野乃 別府",lat:33.279554,lng:131.5015911,
+     t:"숙소",b:["숙소","11/28 16:00 – 11/30 11:00"],
+     lead:"벳푸역 동쪽 도보 1분 · 2박 숙소",
+     m:[["체크인","11/28 16:00 · 11/30 11:00 체크아웃"],["조식","08:00 호텔 · 9시 넘으면 붐빔"],["주차","체크인 때 자리 확인"]]},
+    {id:"yukemuri",c:"stay",g:"전",n:"유케무리 전망대",j:"湯けむり展望台",lat:33.3156683,lng:131.4853258,
+     t:"전망",b:["DAY 2","17:00 일몰"],
+     lead:"일몰 17:07 · 주차 8대뿐이라 17:00 전 도착",
+     m:[["라이트업","토·일·공휴일 19:00–21:00"],["주차","무료 8대 · 11–3월 21:00 폐쇄"],["사라까지","차 16분 · 17:40 출발"]]}
   ];
 
   /* ---------- map ---------- */
@@ -1015,10 +951,11 @@ body.light .leaflet-control-attribution{background:rgba(255,255,255,.85)!importa
   }).addTo(map);
 
   function setCore(){
-    map.setView([33.2985,131.4885], 13.5, {animate:true});
+    var b = L.latLngBounds(P.map(function(p){ return [p.lat,p.lng]; }));
+    map.fitBounds(b, {paddingTopLeft:[30,148], paddingBottomRight:[64,68], maxZoom:14.2, animate:true});
   }
 
-  var groups = {stay:L.layerGroup(), d1:L.layerGroup(), d2:L.layerGroup(), shop:L.layerGroup(), alt:L.layerGroup()};
+  var groups = {onsen:L.layerGroup(), food:L.layerGroup(), poke:L.layerGroup(), craft:L.layerGroup(), stay:L.layerGroup()};
   Object.keys(groups).forEach(function(k){ groups[k].addTo(map); });
 
   var byId = {};
@@ -1108,7 +1045,11 @@ body.light .leaflet-control-attribution{background:rgba(255,255,255,.85)!importa
         g.forEach(function(p){ lat += p.lat; lng += p.lng; });
         lat /= g.length; lng /= g.length;
         var sara = g.some(function(p){ return p.sara; });
-        var cat = sara ? "sara" : g[0].c;
+        var tally = {};
+        g.forEach(function(p){ tally[p.c] = (tally[p.c]||0) + 1; });
+        var cat = g[0].c;
+        Object.keys(tally).forEach(function(k){ if(tally[k] > tally[cat]) cat = k; });
+        if(sara) cat = "food";
         var area = (lat > 33.30 && lng > 131.492) ? "대학가" : (lat > 33.308 ? "간나와" : (lng > 131.495 ? "역" : "시내"));
         var label = area + " " + g.length + "곳";
         var cw = 30 + label.length * 11;
@@ -1141,7 +1082,6 @@ body.light .leaflet-control-attribution{background:rgba(255,255,255,.85)!importa
     var badges = list.map(function(b,i){
       var k;
       if(p.sara) k = (b === "예약 확정") ? "conf" : "d2";
-      else if(b === "DAY 1") k = "d1";
       else if(b === "DAY 2") k = "d2";
       else k = (i === 0) ? p.c : "n";
       return '<span class="bdg '+k+'">'+esc(b)+'</span>';
@@ -1228,7 +1168,7 @@ body.light .leaflet-control-attribution{background:rgba(255,255,255,.85)!importa
       if(f==="all"){ setCore(); }
       else{
         var b = L.latLngBounds(shown.map(function(p){return [p.lat,p.lng];}));
-        map.fitBounds(b,{paddingTopLeft:[26,112],paddingBottomRight:[22,40],maxZoom:15});
+        map.fitBounds(b,{paddingTopLeft:[28,148],paddingBottomRight:[64,68],maxZoom:15});
       }
     }
     refreshClusters();
@@ -1244,10 +1184,6 @@ body.light .leaflet-control-attribution{background:rgba(255,255,255,.85)!importa
   document.getElementById("btn-fit").addEventListener("click", function(){ applyFilter("all", false); setCore(); });
   document.getElementById("btn-zin").addEventListener("click", function(){ map.zoomIn(); });
   document.getElementById("btn-zout").addEventListener("click", function(){ map.zoomOut(); });
-  document.getElementById("btn-air").addEventListener("click", function(){
-    applyFilter("all", false);
-    openPlace(byId.airport);
-  });
   document.getElementById("btn-theme").addEventListener("click", function(){
     var light = document.body.classList.toggle("light");
     this.textContent = light ? "☾" : "☀";
